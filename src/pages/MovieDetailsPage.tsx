@@ -31,7 +31,7 @@ async function resolveMovieId(
   signal: AbortSignal
 ): Promise<number | null> {
   // New movie links use the stable numeric YTS ID and can be loaded directly.
-  if (/^\\d+$/.test(routeId)) {
+  if (/^\d+$/.test(routeId)) {
     const movieId = Number(routeId);
     return Number.isSafeInteger(movieId) && movieId > 0 ? movieId : null;
   }
@@ -86,7 +86,7 @@ export default function MovieDetailsPage() {
         if (result.status === "ok" && result.data?.movie) {
           setMovie(result.data.movie);
         }
-      } catch (error) {
+      } catch {
         if (!controller.signal.aborted) {
           setMovie(null);
         }
