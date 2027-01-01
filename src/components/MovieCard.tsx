@@ -6,7 +6,7 @@ const BASE_URL = "/";
 export default function MovieCard(props: Movie) {
   const { setQuery } = useSearchMoviesContext();
   return (
-    <Link to={`${BASE_URL}movies/${props.slug}`} onClick={() => setQuery("")}>
+    <Link to={`${BASE_URL}movies/${props.id}`} onClick={() => setQuery("")}>
       <div className="w-[240px] mx-auto">
         <div className="relative group rounded-lg shadow-lg shadow-black/30">
           <img
